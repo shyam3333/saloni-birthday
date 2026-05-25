@@ -256,7 +256,7 @@ document.head.appendChild(styleElement);
 const timerLandingScreen = document.getElementById("timerLandingScreen");
 
 // Configure the Target Date: June 9, 2026 @ 00:00:00 (Midnight)
-const targetDate = new Date("May 9, 2026 00:00:00").getTime();
+const targetDate = new Date("June 9, 2026 00:00:00").getTime();
 
 function updateLockTimer() {
   const now = new Date().getTime();
