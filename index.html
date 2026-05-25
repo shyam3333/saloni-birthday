@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday Surprise ❤️</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="sparkles"></div>
+
+  <div class="screen active" id="scannerScreen">
+    <h1 class="scan-title">Scan The QR Code ❤️</h1>
+    <div class="qr-box" id="qrBox">
+      <div class="scan-line"></div>
+      <div class="fake-qr">
+        █ █▀▀ █▀██<br>
+        █ █▄█ ▄███<br>
+        █ ▀▄▀ █▀██<br>
+        ██ █▀ █▄██
+      </div>
+    </div>
+    <p class="tap-text">Tap the QR to continue ✨</p>
+  </div>
+
+  <div class="screen" id="introScreen">
+    <h1>Happy Birthday, Saloni ❤️</h1>
+    <div class="cute-img">🎂🐻</div>
+    <p>Are you excited for what's next?</p>
+    <div class="buttons">
+      <button id="yesBtn">Yes ✨</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="screen" id="balloonScreen">
+    <div class="topText" id="balloonInstruction">Pop all 4 balloons 🎈</div>
+    
+    <div class="balloon-container">
+      <div class="balloon pink" onclick="popBalloon(this)">You<div class="balloon-string"></div></div>
+      <div class="balloon purple" onclick="popBalloon(this)">Are<div class="balloon-string"></div></div>
+      <div class="balloon yellow" onclick="popBalloon(this)">So<div class="balloon-string"></div></div>
+      <div class="balloon blue" onclick="popBalloon(this)">Special<div class="balloon-string"></div></div>
+    </div>
+
+    <div id="finalMessage">You are so special ❤️</div>
+  </div>
+
+  <div class="screen" id="candleScreen">
+    <h2 class="candle-title">Blow the candle</h2>
+    <div class="cake-container" id="cakeContainer">
+      <div class="cake">
+        <div class="frosting"></div>
+        <div class="cake-base"></div>
+      </div>
+      <div class="candle" id="candle">
+        <div class="flame" id="flame"></div>
+      </div>
+      <div class="plate"></div>
+    </div>
+    <p class="mic-text" id="micText">🎤 Blow into the mic</p>
+  </div>
+
+  <div class="screen" id="wishScreen">
+    <h2 class="wish-title">Close your eyes <br>& make a wish</h2>
+  </div>
+
+  <div class="screen" id="bouquetScreen">
+    <h2 class="bouquet-title">Your Rose Bouquet 🌹</h2>
+    
+    <div class="messages-container">
+      <div class="bubble top-left">Forever yours 🤍</div>
+      <div class="bubble top-right">You make my world beautiful</div>
+      <div class="bubble mid-left">You are my sunshine ☀️</div>
+      <div class="bubble mid-right highlight">Happy Birthday Saloni 💖</div>
+    </div>
+
+    <div class="bouquet-graphic">💐</div>
+
+    <div class="bottom-trees">
+      <div class="heart-tree left-tree">
+        <div class="bubble tree-msg">I'm lucky to have you</div>
+        <div class="tree-trunk">🌳❤️</div>
+      </div>
+      <div class="heart-tree right-tree">
+        <div class="bubble tree-msg">My favorite person 💖</div>
+        <div class="tree-trunk">🌳❤️</div>
+      </div>
+    </div>
+    
+    <p class="hint-tap">Tap anywhere to continue ✨</p>
+  </div>
+
+  <div class="screen" id="envelopeScreen">
+    <h2 class="envelope-title">A Message From My Heart ❤️</h2>
+    <div class="envelope-wrapper" id="envelopeBtn">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="letter-inside">✉️</div>
+      </div>
+    </div>
+    <p class="tap-envelope-text">Tap the envelope</p>
+  </div>
+
+  <div class="screen" id="letterScreen">
+    <h2 class="envelope-title">A Message From My Heart ❤️</h2>
+    <div class="letter-card">
+      <div class="card-heart-badge">♥</div>
+      <div class="letter-content">
+        <p class="salutation">Dear Saloni,</p>
+        <p class="letter-body">Happy Birthday to someone truly special! 🎂</p>
+        <p class="letter-body">You are Sweet, Loyal, My rock, and I'm so grateful to have you in my life.</p>
+        <p class="letter-body">You bring so much warmth and sweetness into my life. Every moment with you is precious.</p>
+        <p class="letter-body">On your special day, I wish you all the happiness, love, and joy that you deserve. May this year bring you countless beautiful moments and wonderful memories.</p>
+        <p class="letter-body">Here's to celebrating you today and always! 🎉</p>
+        <p class="closing">With love and best wishes,</p>
+        <p class="signature">Your Love, Shyam</p>
+      </div>
+      <div class="bunny-couple">🐰🐰💝</div>
+      <button id="closeLetterBtn" class="next-arrow-btn">→</button>
+    </div>
+  </div>
+
+  <div class="screen" id="giftScreen">
+    <h2 class="gift-title">One Last Thing...</h2>
+    <p class="gift-subtitle">Tap the gift</p>
+    
+    <div class="gift-box-wrapper" id="giftBoxBtn">
+      <div class="gift-box-graphic">🎁</div>
+      <div class="clicker-hand">👆</div>
+    </div>
+  </div>
+
+  <div class="screen" id="finalCardScreen">
+    <div class="confetti-bg-static"></div>
+    <div class="celebration-card">
+      <div class="card-heart-badge">♥</div>
+      <div class="illustration-box">
+        <div class="characters-art">🐰🐻🎂🎁</div>
+        <div class="hbd-banner">HBD</div>
+      </div>
+      <div class="final-wishes">
+        <p class="love-text">Lots of love for you ❤️</p>
+        <p class="sub-wishes">Once again, Happy Birthday Saloni!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

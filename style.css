@@ -1,0 +1,765 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body{
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(to bottom, #ffe6f0, #ffc2d9);
+  position: relative;
+}
+
+/* Sparkles Base */
+.sparkles::before,
+.sparkles::after{
+  content: "✨ ✨ ✨ ✨ ✨";
+  position: absolute;
+  width: 100%;
+  animation: sparkleMove 12s linear infinite;
+  opacity: 0.4;
+  font-size: 22px;
+  text-align: center;
+  z-index: 1;
+  pointer-events: none;
+}
+.sparkles::after{
+  top: 50%;
+  animation-delay: 6s;
+}
+@keyframes sparkleMove{
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-100vh); }
+}
+
+/* Screen Wrapper Base */
+.screen{
+  width: 100%;
+  height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 24px;
+  text-align: center;
+  z-index: 2;
+}
+.screen.active{
+  display: flex;
+}
+
+/* Page 1: Scanner */
+.scan-title{
+  color: #d10068;
+  margin-bottom: 40px;
+  font-size: 28px;
+}
+.qr-box{
+  width: 240px;
+  height: 240px;
+  background: white;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  cursor: pointer;
+}
+.fake-qr{
+  font-family: monospace;
+  font-size: 22px;
+  line-height: 1.2;
+  color: black;
+  letter-spacing: 2px;
+}
+.scan-line{
+  width: 100%;
+  height: 4px;
+  background: #ff0080;
+  position: absolute;
+  top: 0;
+  animation: scan 2.5s linear infinite;
+  box-shadow: 0 0 12px #ff0080;
+}
+@keyframes scan{
+  0% { top: 0; }
+  50% { top: 100%; }
+  100% { top: 0; }
+}
+.tap-text{
+  margin-top: 25px;
+  color: #8a0047;
+  font-size: 18px;
+}
+
+/* Page 2: Intro */
+h1{
+  color: #b0005a;
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+.cute-img{
+  font-size: 80px;
+  margin: 15px 0;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce{
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+p{
+  margin-top: 15px;
+  font-size: 20px;
+  color: #7d003e;
+}
+.buttons {
+  margin-top: 50px;
+  width: 100%;
+  max-width: 420px;
+  height: 140px;
+  position: relative;
+  
+  /* Flexbox automatically aligns items perfectly on the horizontal axis */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px; /* Clean spacing between the two buttons */
+}
+
+button {
+  border: none;
+  border-radius: 60px;
+  padding: 16px 38px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+#yesBtn {
+  background: linear-gradient(to right, #ff0080, #ff4da6);
+  color: white;
+  position: relative; /* Stays securely in the flex layout stream */
+}
+
+#yesBtn:hover {
+  transform: scale(1.05);
+}
+
+#noBtn {
+  background: white;
+  color: #ff0080;
+  border: 2px solid #ff4da6;
+  position: relative; /* Starts off beautifully aligned in the flex stream */
+  z-index: 100;
+  transition: left 0.2s ease, top 0.2s ease;
+}
+
+/* Switches to fixed positioning instantly when touched */
+#noBtn.runaway {
+  position: fixed;
+  margin: 0;
+  transform: none;
+  transition: none; /* Instant teleportation once active */
+}
+
+/* ==========================================================================
+   UPDATED BEAUTIFUL BALLOON PAGE 
+   ========================================================================== */
+
+/* Top Instruction Text */
+.topText {
+  position: absolute;
+  top: 60px;
+  font-size: 26px;
+  color: #ff0077;
+  font-weight: bold;
+  transition: opacity 0.4s ease; /* Smoothly fades out when hidden */
+  z-index: 5;
+}
+
+/* Container spacing */
+.balloon-container {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+  max-width: 340px;
+}
+
+/* Beautiful Glossy 3D Balloon Shape */
+.balloon {
+  width: 105px;
+  height: 135px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; /* Organic balloon shape */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  position: relative;
+  cursor: pointer;
+  box-shadow: inset -10px -15px 30px rgba(0, 0, 0, 0.15), 
+              0 12px 24px rgba(0, 0, 0, 0.1);
+  animation: floatBalloon 3s ease-in-out infinite;
+}
+
+/* Inside Glossy Highlight Reflection */
+.balloon::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  width: 25px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transform: rotate(-20deg);
+}
+
+/* Balloon Bottom Knot and String */
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Tiny triangle knot */
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+}
+
+/* Elegant Curly Strings */
+.balloon-string {
+  position: absolute;
+  bottom: -65px;
+  left: 50%;
+  width: 2px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.2);
+  transform-origin: top center;
+}
+
+/* Dynamic Gradient Colors & Matching Knots */
+.pink { 
+  background: radial-gradient(circle at 35% 35%, #ff9ebe, #ff4081); 
+  animation-delay: 0s;
+}
+.pink::after { border-bottom: 8px solid #ff4081; }
+
+.purple { 
+  background: radial-gradient(circle at 35% 35%, #d6a6ff, #7b1fa2); 
+  animation-delay: 0.6s;
+}
+.purple::after { border-bottom: 8px solid #7b1fa2; }
+
+.yellow { 
+  background: radial-gradient(circle at 35% 35%, #fff176, #fbc02d); 
+  color: #5d4037; /* Darker text for visibility on yellow */
+  animation-delay: 0.3s;
+}
+.yellow::after { border-bottom: 8px solid #fbc02d; }
+
+.blue { 
+  background: radial-gradient(circle at 35% 35%, #90caf9, #1976d2); 
+  animation-delay: 0.9s;
+}
+.blue::after { border-bottom: 8px solid #1976d2; }
+
+/* Gentle natural floating animation differences */
+@keyframes floatBalloon {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+/* Quick clean Pop Animation */
+.popped {
+  animation: popOut 0.25s ease-out forwards !important;
+}
+@keyframes popOut {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.5; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* Big Final Message Reveal */
+#finalMessage {
+  margin-top: 40px;
+  font-size: 36px;
+  color: #8b0045;
+  font-weight: bold;
+  display: none;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  animation: scaleInMessage 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes scaleInMessage {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Page 4: Blow Candle Screen */
+.candle-title{
+  color: #8b0045;
+  font-size: 28px;
+  margin-bottom: 50px;
+}
+.cake-container{
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  cursor: pointer;
+}
+.cake{
+  width: 160px;
+  height: 90px;
+  position: relative;
+  background: #5c3a21; /* Chocolate layer base */
+  border-radius: 20px 20px 10px 10px;
+  box-shadow: inset 0 -10px 0 rgba(0,0,0,0.1);
+  z-index: 2;
+}
+.frosting{
+  width: 100%;
+  height: 40px;
+  background: #fff8f0; /* White frosting top */
+  border-radius: 20px 20px 10px 10px;
+  position: absolute;
+  top: 0;
+}
+.frosting::after{
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 15px;
+  background: #fff8f0;
+  top: 35px;
+  border-radius: 0 0 50% 50%;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 60%, 85% 100%, 70% 60%, 55% 100%, 40% 60%, 25% 100%, 12% 60%, 0% 100%);
+}
+.candle{
+  width: 10px;
+  height: 50px;
+  background: #a31c39;
+  position: absolute;
+  top: 40px;
+  z-index: 3;
+  border-radius: 4px 4px 0 0;
+}
+.flame{
+  width: 16px;
+  height: 26px;
+  background: #ff9e22;
+  border-radius: 50% 50% 20% 20%;
+  position: absolute;
+  top: -28px;
+  left: -3px;
+  box-shadow: 0 0 15px #ff9e22;
+  animation: flicker 0.6s infinite alternate;
+}
+@keyframes flicker{
+  0% { transform: scale(1) rotate(-2deg); }
+  100% { transform: scale(1.1) rotate(3deg); opacity: 0.95; }
+}
+.plate{
+  width: 200px;
+  height: 14px;
+  background: #e6e6e6;
+  border-radius: 50%;
+  z-index: 1;
+  margin-top: -2px;
+}
+.mic-text{
+  margin-top: 40px;
+  color: #a62454;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Page 5: Wish Screen Overlay Mode */
+#wishScreen{
+  background: rgba(61, 48, 44, 0.92);
+  z-index: 100;
+}
+.wish-title{
+  color: #ffffff;
+  font-size: 32px;
+  line-height: 1.5;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   UPDATED LUXURIOUS BOUQUET SCREEN STYLING
+   ========================================================================== */
+
+.bouquet-title {
+  color: #a6124d;
+  font-size: 28px;
+  font-weight: bold;
+  position: absolute;
+  top: 50px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Centralizing the Bouquet Element */
+.bouquet-graphic {
+  font-size: 130px;
+  margin: 20px 0;
+  filter: drop-shadow(0 15px 20px rgba(224, 46, 114, 0.25));
+  animation: gentleSway 4s ease-in-out infinite alternate;
+  z-index: 3;
+}
+
+@keyframes gentleSway {
+  0% { transform: scale(1) rotate(-3deg); }
+  100% { transform: scale(1.05) rotate(3deg); }
+}
+
+/* Beautiful Floating Card Bubbles */
+.messages-container {
+  width: 100%;
+  height: 45%;
+  position: relative;
+  margin-top: 40px;
+}
+
+.bubble {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 182, 193, 0.6);
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #5c1d37;
+  position: absolute;
+  box-shadow: 0 8px 20px rgba(209, 0, 104, 0.08);
+  max-width: 220px;
+  backdrop-filter: blur(4px);
+  
+  /* Initial state for JavaScript Staggered Fade-in Animation */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Active State Triggered by Page Entry */
+.screen.active .bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Absolute Positions around the central Bouquet */
+.top-left   { top: 5%;  left: 6%; }
+.top-right  { top: 18%; right: 6%; }
+.mid-left   { top: 55%; left: 4%; }
+.mid-right  { top: 68%; right: 4%; }
+
+/* Golden / Deep Pink Highlight for the Special Happy Birthday Tag */
+.bubble.highlight {
+  background: linear-gradient(135deg, #fff3f6, #ffe3ec);
+  border: 1.5px solid #ff4081;
+  color: #b80053;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 10px 25px rgba(255, 64, 129, 0.18);
+}
+
+/* Bottom Structural Cute Trees */
+.bottom-trees {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  margin-top: auto;
+  margin-bottom: 55px;
+}
+
+.heart-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.tree-msg {
+  position: static;
+  font-size: 13px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.screen.active .tree-msg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tree-trunk {
+  font-size: 50px;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+}
+
+/* Staggered Delay timings using CSS Variables or direct counts */
+.screen.active .top-left           { transition-delay: 0.2s; }
+.screen.active .top-right          { transition-delay: 0.5s; }
+.screen.active .mid-left           { transition-delay: 0.8s; }
+.screen.active .mid-right          { transition-delay: 1.1s; }
+.screen.active .left-tree .tree-msg  { transition-delay: 1.4s; }
+.screen.active .right-tree .tree-msg { transition-delay: 1.7s; }
+
+/* Subtle pulsing instruction hint */
+.hint-tap {
+  font-size: 15px;
+  color: #b54a77;
+  font-weight: 500;
+  position: absolute;
+  bottom: 20px;
+  letter-spacing: 0.5px;
+  animation: pulseTapHint 1.2s infinite alternate;
+}
+
+@keyframes pulseTapHint {
+  from { opacity: 0.4; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.02); }
+}
+
+/* Page 7: Envelope Setup */
+.envelope-title{
+  color: #800a3f;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 60px;
+}
+.envelope-wrapper{
+  width: 180px;
+  height: 120px;
+  background: #fff3f5;
+  border: 2px solid #fca6be;
+  border-radius: 8px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}
+.envelope{
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.flap{
+  width: 0; height: 0;
+  border-left: 90px solid transparent;
+  border-right: 90px solid transparent;
+  border-top: 65px solid #fca6be;
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 3;
+}
+.letter-inside{
+  font-size: 40px;
+  position: absolute;
+  top: 30px; left: 70px;
+  z-index: 2;
+}
+.tap-envelope-text{
+  margin-top: 40px;
+  font-size: 18px;
+  color: #9e365e;
+  font-style: italic;
+}
+
+/* Page 8: Opened Letter Card Layout */
+.letter-card{
+  background: #fffdf9;
+  border: 2px solid #e3cc9a;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 350px;
+  padding: 30px 24px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  position: relative;
+  text-align: left;
+}
+.card-heart-badge{
+  position: absolute;
+  top: -15px; right: 20px;
+  background: #b52656;
+  color: white;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.salutation{
+  font-size: 22px;
+  font-weight: bold;
+  color: #4a3b2c;
+  margin-bottom: 12px;
+}
+.letter-body{
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5c4e40;
+  margin-bottom: 14px;
+}
+.closing{
+  font-size: 14px;
+  color: #5c4e40;
+  margin-top: 20px;
+  font-style: italic;
+}
+.signature{
+  font-size: 16px;
+  font-weight: bold;
+  color: #4a3b2c;
+  margin-top: 4px;
+}
+.bunny-couple{
+  font-size: 35px;
+  text-align: right;
+  margin-top: 5px;
+}
+.next-arrow-btn{
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #b52656;
+  color: white;
+  border-radius: 50%;
+  width: 50px; height: 50px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 6px 15px rgba(181,38,86,0.4);
+}
+
+/* Page 9: One Last Thing Box */
+.gift-title{
+  color: #b52656;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+.gift-subtitle{
+  color: #b52656;
+  font-size: 18px;
+  margin-bottom: 60px;
+}
+.gift-box-wrapper{
+  position: relative;
+  cursor: pointer;
+}
+.gift-box-graphic{
+  font-size: 110px;
+  animation: wobble 1.5s infinite alternate;
+}
+@keyframes wobble {
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
+}
+.notification-badge{
+  position: absolute;
+  top: 5px; right: -5px;
+  background: #e63956;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+.clicker-hand{
+  font-size: 30px;
+  position: absolute;
+  bottom: -20px; right: -10px;
+  animation: tapMotion 0.8s infinite alternate;
+}
+@keyframes tapMotion{
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(8px) scale(0.9); }
+}
+
+/* Page 10: Final Showcase Card Layout */
+.celebration-card{
+  background: white;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 340px;
+  padding: 24px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.illustration-box{
+  width: 100%;
+  background: #fffdfa;
+  border-radius: 16px;
+  padding: 30px 10px;
+  margin-top: 15px;
+  position: relative;
+}
+.characters-art{
+  font-size: 65px;
+  margin-bottom: 10px;
+}
+.hbd-banner{
+  background: #ff6699;
+  color: white;
+  font-weight: 900;
+  font-size: 22px;
+  padding: 4px 16px;
+  border-radius: 12px;
+  display: inline-block;
+  letter-spacing: 2px;
+}
+.final-wishes{
+  margin-top: 25px;
+  text-align: center;
+}
+.love-text{
+  font-size: 20px;
+  font-weight: bold;
+  color: #cc2966;
+  margin-bottom: 8px;
+}
+.sub-wishes{
+  font-size: 15px;
+  color: #66555b;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
