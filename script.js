@@ -248,3 +248,47 @@ styleElement.innerHTML = `
 }
 `;
 document.head.appendChild(styleElement);
+
+/* ==========================================================================
+   FANCY LANDING TIME-LOCK ENGINE (TARGET: JUNE 9, 2026, 12:00 AM)
+   ========================================================================== */
+
+const timerLandingScreen = document.getElementById("timerLandingScreen");
+
+// Configure the Target Date: June 9, 2026 @ 00:00:00 (Midnight)
+const targetDate = new Date("May 9, 2026 00:00:00").getTime();
+
+function updateLockTimer() {
+  const now = new Date().getTime();
+  const difference = targetDate - now;
+
+  // If target time has already been passed/met, break lock immediately
+  if (difference <= 0) {
+    clearInterval(lockInterval);
+    unlockSurprise();
+    return;
+  }
+
+  // Time calculations for days, hours, minutes and seconds
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+  // Inject numbers into DOM with leading zeros for visual layout symmetry
+  document.getElementById("lockDays").innerText = days < 10 ? "0" + days : days;
+  document.getElementById("lockHours").innerText = hours < 10 ? "0" + hours : hours;
+  document.getElementById("lockMinutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+  document.getElementById("lockSeconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+}
+
+function unlockSurprise() {
+  // Seamless clean transition to the QR page
+  timerLandingScreen.classList.remove("active");
+  scannerScreen.classList.add("active");
+  createConfetti(25); // Celebrate the unlock moment!
+}
+
+// Start tracking immediately on load
+const lockInterval = setInterval(updateLockTimer, 1000);
+updateLockTimer(); // Run immediately on mount to prevent layout shifts
